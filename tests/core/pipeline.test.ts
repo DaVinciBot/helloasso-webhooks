@@ -322,10 +322,7 @@ describe('processNotification — résultats du handler', () => {
 describe('processNotification — commande gratuite (évènement Order)', () => {
 	it('ignore une commande annoncée payante, sans appeler HelloAsso', async () => {
 		const { deps, helloasso } = build();
-		const outcome = await processNotification(
-			orderNotification({ amount: { total: 2000 } }),
-			deps
-		);
+		const outcome = await processNotification(orderNotification({ amount: { total: 2000 } }), deps);
 
 		expect(outcome).toEqual({ status: 'ignored', reason: 'event_Order' });
 		expect(helloasso.getOrder).not.toHaveBeenCalled();
@@ -401,7 +398,9 @@ describe('processNotification — commande gratuite (évènement Order)', () => 
 	it('convertit une DataError du handler en résultat, et alerte', async () => {
 		const handle = vi.fn(() => Promise.reject(new DataError('commande sans participant')));
 		const { deps, alerts, processedPayments } = build({
-			handlers: [{ name: 'membership', selector: { formType: 'Membership', formSlug: undefined }, handle }],
+			handlers: [
+				{ name: 'membership', selector: { formType: 'Membership', formSlug: undefined }, handle }
+			],
 			order: makeFreeOrder()
 		});
 
