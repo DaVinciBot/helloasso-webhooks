@@ -61,7 +61,7 @@ les mêmes lignes de commande, déjà inscrites.
 
 ## Pile technique
 
-TypeScript strict · [Hono](https://hono.dev) · Node 24 · pnpm · Zod ·
+TypeScript strict · [Hono](https://hono.dev) · Node 26 · pnpm · Zod ·
 `@notionhq/client` · `@supabase/supabase-js` · pino · Vitest · ESLint `strict-type-checked` + Prettier.
 
 ## Structure
@@ -92,7 +92,7 @@ routeur et la couche HTTP n'en savent rien et ne changent pas.
 
 ## Développement local
 
-Prérequis : Node 24 (`.nvmrc`) et pnpm 11.
+Prérequis : Node 26 (`.nvmrc`) et pnpm 11.
 
 ```bash
 pnpm install

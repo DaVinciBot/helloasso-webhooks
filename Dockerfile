@@ -11,7 +11,7 @@
 # Aucun secret n'est intégré à l'image. Les secrets applicatifs sont fournis
 # au conteneur via ses variables d'environnement.
 
-ARG NODE_VERSION=24.19.0
+ARG NODE_VERSION=26.15.1
 
 FROM node:${NODE_VERSION}-trixie-slim AS base
 
