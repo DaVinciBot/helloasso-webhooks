@@ -11,9 +11,8 @@
 # Aucun secret n'est intégré à l'image. Les secrets applicatifs sont fournis
 # au conteneur via ses variables d'environnement.
 
-ARG NODE_VERSION=24.19.0
 
-FROM node:${NODE_VERSION}-trixie-slim AS base
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS base
 
 ENV PNPM_HOME=/pnpm
 ENV PATH="$PNPM_HOME:$PATH"
@@ -44,7 +43,7 @@ COPY src ./src
 RUN pnpm run build
 
 # --- Image finale -------------------------------------------------------
-FROM node:${NODE_VERSION}-trixie-slim AS runtime
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS runtime
 
 ENV NODE_ENV=production
 ENV PORT=3000
