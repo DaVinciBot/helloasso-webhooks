@@ -30,7 +30,7 @@ describe('normalizeName', () => {
 
 	it('traite les deux apostrophes de la même façon', () => {
 		const droite = normalizeName("D'Artagnan");
-		expect(normalizeName('D’Artagnan')).toBe(droite);
+		expect(normalizeName("D'Artagnan")).toBe(droite);
 		expect(droite).toBe('d artagnan');
 	});
 

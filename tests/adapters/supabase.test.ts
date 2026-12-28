@@ -44,7 +44,7 @@ describe('registre des paiements traités', () => {
 		expect(await build({}).port.find('1')).toBeUndefined();
 	});
 
-	it('enregistre le handler et l’email du payeur', async () => {
+	it("enregistre le handler et l'email du payeur", async () => {
 		const { port, api } = build({});
 		await port.markProcessed({ paymentId: '1', handler: 'membership', payerEmail: 'a@b.fr' });
 
@@ -66,7 +66,7 @@ describe('registre des paiements traités', () => {
 		});
 	});
 
-	it('traite une lecture en échec comme passagère : sans registre, pas d’idempotence', async () => {
+	it("traite une lecture en échec comme passagère : sans registre, pas d'idempotence", async () => {
 		const { port } = build({ find: vi.fn(() => Promise.resolve({ row: null, error: dbError })) });
 		await expect(port.find('1')).rejects.toBeInstanceOf(TransientError);
 	});

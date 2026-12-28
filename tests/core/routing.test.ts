@@ -77,7 +77,7 @@ describe('specificity', () => {
 });
 
 describe('byPrecedence', () => {
-	it('remonte le plus précis en premier, quel que soit l’ordre de déclaration', () => {
+	it("remonte le plus précis en premier, quel que soit l'ordre de déclaration", () => {
 		expect(byPrecedence([fourreTout, membership, wei]).map((handler) => handler.name)).toEqual([
 			'wei',
 			'membership',
@@ -85,7 +85,7 @@ describe('byPrecedence', () => {
 		]);
 	});
 
-	it('conserve l’ordre de déclaration à précision égale', () => {
+	it("conserve l'ordre de déclaration à précision égale", () => {
 		const premier: Routable = { name: 'a', selector: { formType: 'Event', formSlug: undefined } };
 		const second: Routable = { name: 'b', selector: { formType: 'Shop', formSlug: undefined } };
 		expect(byPrecedence([premier, second]).map((handler) => handler.name)).toEqual(['a', 'b']);
@@ -132,7 +132,7 @@ describe('couldMatchAny', () => {
 		).toBe(true);
 	});
 
-	it('écarte une campagne qu’aucun handler ne revendique', () => {
+	it("écarte une campagne qu'aucun handler ne revendique", () => {
 		expect(couldMatchAny(campaign({ formType: 'Shop', formSlug: 'boutique' }), [wei])).toBe(false);
 	});
 });
