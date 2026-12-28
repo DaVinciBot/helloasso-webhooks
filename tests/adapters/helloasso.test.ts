@@ -103,7 +103,7 @@ describe('projection du format v5 vers le domaine', () => {
 			{
 				id: 98250,
 				payer: { email: 'membre@example.org', firstName: 'Membre', lastName: 'Test' },
-				amount: { total: 0, vat: 0, discount: 3500 }
+				amount: { total: 0 }
 			},
 			'98250'
 		);
@@ -115,7 +115,7 @@ describe('projection du format v5 vers le domaine', () => {
 		expect(order.amountEuros).toBe(0);
 	});
 
-	it("laisse payeur et montant à undefined quand la réponse ne les porte pas", () => {
+	it('laisse payeur et montant à undefined quand la réponse ne les porte pas', () => {
 		const order = toOrder({ id: 98765 }, '98765');
 		expect(order.payer).toBeUndefined();
 		expect(order.amountEuros).toBeUndefined();
