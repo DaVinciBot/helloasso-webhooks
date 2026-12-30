@@ -250,7 +250,7 @@ describe('processNotification — après réconciliation', () => {
 		expect(helloasso.getOrder).not.toHaveBeenCalled();
 	});
 
-	it('poursuit sans commande quand le paiement n’en référence aucune', async () => {
+	it("poursuit sans commande quand le paiement n'en référence aucune", async () => {
 		const membership = membershipHandler();
 		const { deps, helloasso } = build({
 			handlers: [membership.handler],

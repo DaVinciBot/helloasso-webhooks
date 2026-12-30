@@ -110,11 +110,11 @@ describe('loadConfig', () => {
 		expect(failure({ ...notionBlock, NOTION_VERSION: '2022-06-28' })).toContain('2025-09-03');
 	});
 
-	it('refuse une URL Supabase qui n’en est pas une', () => {
+	it("refuse une URL Supabase qui n'en est pas une", () => {
 		expect(failure({ ...notionBlock, SUPABASE_URL: 'pas-une-url' })).toContain('SUPABASE_URL');
 	});
 
-	it('retire la barre finale de la base d’API', () => {
+	it("retire la barre finale de la base d'API", () => {
 		const config = load({ ...notionBlock, HELLOASSO_API_BASE: 'https://api.helloasso.com/v5/' });
 		expect(config.helloasso.apiBase).toBe('https://api.helloasso.com/v5');
 	});

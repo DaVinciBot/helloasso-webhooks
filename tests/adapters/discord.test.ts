@@ -46,7 +46,7 @@ describe('formatAlertEmbed', () => {
 		]);
 	});
 
-	it('tronque un champ trop long plutôt que de faire refuser l’embed', () => {
+	it("tronque un champ trop long plutôt que de faire refuser l'embed", () => {
 		const embed = formatAlertEmbed({ title: 'x', fields: { détail: 'a'.repeat(4000) } });
 		const fields = embed.fields as { value: string }[];
 		expect(fields[0]?.value.length).toBe(1024);
@@ -78,7 +78,7 @@ describe('formatAnnouncementEmbed', () => {
 		expect(embed.footer).toEqual({ text: 'Il reste 59 places.' });
 	});
 
-	it('omet le pied quand il n’y en a pas', () => {
+	it("omet le pied quand il n'y en a pas", () => {
 		expect(formatAnnouncementEmbed({ ...announcement, footer: undefined })).not.toHaveProperty(
 			'footer'
 		);
@@ -122,7 +122,7 @@ describe('createAlerter', () => {
 });
 
 describe('createAnnouncer', () => {
-	it('poste l’annonce', async () => {
+	it("poste l'annonce", async () => {
 		const { fetch, spy } = fetchMock(new Response(null, { status: 204 }));
 		const alerts = makeAlerts();
 		const announcer = createAnnouncer(WEBHOOK, {
